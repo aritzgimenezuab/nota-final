@@ -38,23 +38,27 @@
     <main class="max-w-xl mx-auto px-4 py-12 flex-grow w-full space-y-6">
         <div class="space-y-2 border-b border-slate-200 pb-6">
             <h1 data-i18n="contactTitle" class="text-2xl md:text-3xl font-light text-slate-900">Contacte i Suport</h1>
-            <p data-i18n="contactSubtitle" class="text-xs text-slate-500 leading-relaxed">Tens algun suggeriment per millorar FinalMark o has trobat alguna incidencia? Escriu-nos.</p>
+            <p data-i18n="contactSubtitle" class="text-xs text-slate-500 leading-relaxed">Tens algun suggeriment per millorar FinalMark o has trobat alguna incidència? Escriu-nos.</p>
         </div>
 
-        <form onsubmit="enviarFormulari(event)" class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-2xs space-y-4">
+        <form id="contact-form" onsubmit="enviarFormulari(event)" class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-2xs space-y-4">
+            <!-- Clau gratuïta de Web3Forms perquè t'arribin els correus al teu Gmail -->
+            <input type="hidden" name="access_key" value="ENGANYA_AQUI_LA_TEVA_CLAU_WEB3FORMS">
+            <input type="hidden" name="subject" value="Nou missatge des de FinalMark">
+
             <div class="space-y-1">
                 <label data-i18n="contactName" class="block text-xs font-medium text-slate-600">El teu nom</label>
-                <input type="text" id="c-nom" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                <input type="text" name="name" id="c-nom" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500">
             </div>
             <div class="space-y-1">
                 <label data-i18n="contactEmail" class="block text-xs font-medium text-slate-600">Correu electrònic de resposta</label>
-                <input type="email" id="c-email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                <input type="email" name="email" id="c-email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500">
             </div>
             <div class="space-y-1">
                 <label data-i18n="contactMsg" class="block text-xs font-medium text-slate-600">Missatge o suggeriment</label>
-                <textarea id="c-msg" rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500"></textarea>
+                <textarea name="message" id="c-msg" rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500"></textarea>
             </div>
-            <button type="submit" data-i18n="contactSend" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-medium py-3.5 rounded-2xl text-xs transition shadow-md shadow-teal-700/10">
+            <button type="submit" id="btn-submit-contact" data-i18n="contactSend" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-medium py-3.5 rounded-2xl text-xs transition shadow-md shadow-teal-700/10">
                 Enviar missatge
             </button>
             <div id="contact-feedback" class="hidden bg-teal-50 border border-teal-100 text-teal-800 text-xs p-3.5 rounded-xl text-center"></div>
@@ -77,13 +81,40 @@
     <script src="translations.js"></script>
     <script src="language.js"></script>
     <script>
-        function enviarFormulari(e) {
+        async function enviarFormulari(e) {
             e.preventDefault();
+            const form = e.target;
             const fb = document.getElementById('contact-feedback');
-            fb.innerText = languageManager.t('contactSuccess');
-            fb.classList.remove('hidden');
-            e.target.reset();
+            const btn = document.getElementById('btn-submit-contact');
+            const formData = new FormData(form);
+
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    fb.innerText = languageManager.t('contactSuccess');
+                    fb.className = "bg-teal-50 border border-teal-100 text-teal-800 text-xs p-3.5 rounded-xl text-center";
+                    form.reset();
+                } else {
+                    fb.innerText = languageManager.t('contactError');
+                    fb.className = "bg-rose-50 border border-rose-100 text-rose-800 text-xs p-3.5 rounded-xl text-center";
+                }
+            } catch (err) {
+                fb.innerText = languageManager.t('contactError');
+                fb.className = "bg-rose-50 border border-rose-100 text-rose-800 text-xs p-3.5 rounded-xl text-center";
+            } finally {
+                fb.classList.remove('hidden');
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
         }
+
         window.addEventListener('DOMContentLoaded', () => {
             if (typeof languageManager !== 'undefined') languageManager.inicialitzar();
         });
