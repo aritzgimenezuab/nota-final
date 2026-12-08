@@ -36,6 +36,7 @@ class LanguageManager {
         if(document.getElementById('text-subtitle')) document.getElementById('text-subtitle').innerText = t('subtitle');
         if(document.getElementById('btn-pestanya-mitjana')) document.getElementById('btn-pestanya-mitjana').innerText = t('tabMitjana');
         if(document.getElementById('btn-pestanya-examen')) document.getElementById('btn-pestanya-examen').innerText = t('tabExamen');
+        if(document.getElementById('btn-pestanya-test')) document.getElementById('btn-pestanya-test').innerText = t('tabTest');
         if(document.getElementById('text-desglossament')) document.getElementById('text-desglossament').innerText = t('desglossament');
         if(document.getElementById('text-desar')) document.getElementById('text-desar').innerText = t('desarEstat');
         if(document.getElementById('text-afegir')) document.getElementById('text-afegir').lastElementChild.innerText = t('afegirElement');
