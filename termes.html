@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termes i Condicions | FinalMark</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8fafc] text-slate-700 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="w-full bg-white border-b border-slate-200/80 py-3.5 shadow-2xs sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logo.png" alt="FinalMark Logo" class="h-8 md:h-9 w-auto object-contain">
+            </a>
+            <div class="flex items-center space-x-3">
+                <select id="language-selector" onchange="languageManager.canviarIdioma(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-600 focus:outline-none focus:border-teal-500 cursor-pointer">
+                    <option value="ca">Català</option>
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="eu">Euskara</option>
+                </select>
+                <a href="index.html" id="text-tornar" class="text-xs text-teal-700 hover:underline font-medium">← Tornar a la calculadora</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-12 flex-grow w-full space-y-6 text-sm leading-relaxed text-slate-600">
+        <div class="space-y-2 border-b border-slate-200 pb-6">
+            <h1 data-i18n="termsTitle" class="text-2xl font-light text-slate-900">Termes i Condicions d'Ús</h1>
+            <p data-i18n="termsDate" class="text-xs text-slate-400">Última actualització: Desembre 2026</p>
+        </div>
+
+        <section class="space-y-3">
+            <h2 data-i18n="termsS1Title" class="text-base font-semibold text-slate-800">1. Acceptació dels termes</h2>
+            <p data-i18n="termsS1Text">En accedir i utilitzar FinalMark, acceptes aquestes condicions d'ús. El servei s'ofereix de manera gratuïta com a eina de suport orientatiu per a estudiants i docents.</p>
+        </section>
+
+        <section class="space-y-3">
+            <h2 data-i18n="termsS2Title" class="text-base font-semibold text-slate-800">2. Caràcter orientatiu dels càlculs</h2>
+            <p data-i18n="termsS2Text">Tot i que els algorismes matemàtics de FinalMark estan verificats per oferir la màxima precisió, les qualificacions oficials corresponen exclusivament a les actes emeses pel teu centre educatiu o universitat.</p>
+        </section>
+
+        <section class="space-y-3">
+            <h2 data-i18n="termsS3Title" class="text-base font-semibold text-slate-800">3. Propietat intel·lectual</h2>
+            <p data-i18n="termsS3Text">El disseny, el codi font, la marca FinalMark i les guies d'estudi publicades estan protegits per la normativa de propietat intel·lectual. Es permet l'ús lliure per a fins educatius i personals.</p>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-400 space-y-3">
+        <p id="text-footer">&copy;FinalMark 2026</p>
+        <div class="flex flex-wrap justify-center gap-4 px-4">
+            <a href="guies.html" data-i18n="navGuies" class="hover:text-teal-700 underline transition">Guies d'Estudi</a>
+            <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700 underline transition">Sobre nosaltres</a>
+            <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700 underline transition">Contacte</a>
+            <a href="privadesa.html" id="text-privadesa" class="hover:text-teal-700 underline transition">Política de Privadesa</a>
+            <a href="termes.html" data-i18n="navTermes" class="hover:text-teal-700 underline transition">Termes i Condicions</a>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof languageManager !== 'undefined') languageManager.inicialitzar();
+        });
+    </script>
+</body>
+</html>
