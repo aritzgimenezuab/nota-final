@@ -1,43 +1,42 @@
 <!DOCTYPE html>
 <html lang="ca">
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e86d1853b5946a58787d83209f662d0"}'></script><!-- End Cloudflare Web Analytics -->
 <head>
-    <meta name="google-site-verification" content="YicEljgpSxsToxSs9qOcKLaUFgWf68fvbNd2APkmEZ8" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinalMark | Gestor de Notes</title>
+    <meta name="description" content="FinalMark: Calculadora de mitjanes ponderades, sub-percentatges i nota necessària per aprovar l'examen final. Guies d'estudi i recursos per a estudiants.">
+    <title>FinalMark | Calculadora de Mitjanes Ponderades i Notes d'Examen</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5010786975330636" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="animations.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Enganxa aquí l'etiqueta <script> oficial de Google AdSense quan la tornis a enviar a revisió -->
 </head>
 <body class="bg-[#f8fafc] text-slate-700 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-teal-100 selection:text-teal-800">
 
-    <header class="w-full bg-white border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-4xl mx-auto px-4 text-center max-h-[90px] overflow-hidden flex justify-center items-center">
-            <ins class="adsbygoogle" 
-                 style="display:block; width:100%; height:90px;" 
-                 data-ad-client="ca-pub-5010786975330636" 
-                 data-ad-slot="auto" 
-                 data-ad-format="horizontal" 
-                 data-full-width-responsive="true"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-        
-        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center border-t border-slate-100">
+    <!-- CAPÇALERA NETA I NAVEGACIÓ -->
+    <header class="w-full bg-white border-b border-slate-200/80 py-3.5 shadow-2xs sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-between items-center gap-3">
             <a href="index.html" class="flex items-center">
-                <img src="logo.png" alt="FinalMark Logo" class="h-8 md:h-10 w-auto object-contain">
+                <img src="logo.png" alt="FinalMark Logo" class="h-8 md:h-9 w-auto object-contain">
             </a>
-            <div class="flex items-center space-x-3">
+
+            <!-- Menú de navegació editorial -->
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-medium text-slate-600">
+                <a href="index.html" data-i18n="navCalc" class="text-teal-700 font-semibold">Calculadora</a>
+                <a href="guies.html" data-i18n="navGuies" class="hover:text-teal-700 transition">Guies d'Estudi</a>
+                <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700 transition">Sobre nosaltres</a>
+                <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700 transition">Contacte</a>
+            </nav>
+            
+            <div class="flex items-center space-x-2.5">
                 <select id="language-selector" onchange="languageManager.canviarIdioma(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-600 focus:outline-none focus:border-teal-500 cursor-pointer">
                     <option value="ca">Català</option>
                     <option value="es">Español</option>
                     <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="eu">Euskara</option>
                 </select>
+
                 <div id="auth-header-container">
                     <button onclick="authManager.obrirModal()" id="text-compte" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold px-3.5 py-2 rounded-xl transition border border-slate-200">
                         El meu compte
@@ -45,160 +44,271 @@
                 </div>
             </div>
         </div>
+
+        <!-- Menú mòbil -->
+        <div class="md:hidden max-w-5xl mx-auto px-4 pt-2.5 mt-2.5 border-t border-slate-100 flex justify-center space-x-5 text-[11px] font-medium text-slate-500">
+            <a href="index.html" data-i18n="navCalc" class="text-teal-700 font-semibold">Calculadora</a>
+            <a href="guies.html" data-i18n="navGuies" class="hover:text-teal-700">Guies d'Estudi</a>
+            <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700">Sobre nosaltres</a>
+            <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700">Contacte</a>
+        </div>
     </header>
 
-    <main class="max-w-3xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+    <!-- CONTINGUT PRINCIPAL -->
+    <main class="max-w-4xl mx-auto px-4 py-10 flex-grow w-full space-y-14">
         
-        <div class="text-center space-y-3">
-            <span id="text-tag" class="inline-block text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 px-3.5 py-1 rounded-full border border-teal-200">
-                Eina de Supervivència Universitària
-            </span>
-            <h2 id="text-title" class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                calcula la teva nota
-            </h2>
-        </div>
-
-        <div class="flex bg-slate-200/70 p-1 rounded-2xl max-w-sm mx-auto border border-slate-200">
-            <button onclick="appManager.canviarPestanya('mitjana')" id="btn-pestanya-mitjana" class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition bg-white text-slate-800 shadow-sm">
-                Mitjana Ponderada
-            </button>
-            <button onclick="appManager.canviarPestanya('test')" id="btn-pestanya-test" class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition text-slate-500 hover:text-slate-800">
-                Càlcul Tipus Test
-            </button>
-        </div>
-
-        <div class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-xl shadow-slate-100/50 space-y-6">
-            
-            <div id="modul-mitjana" class="space-y-5 block">
-                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
-                    <h3 id="text-desglossament" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Avaluació Continuada</h3>
-                    <button onclick="storageManager.guardarEstatActual()" id="text-desar" class="text-xs text-teal-600 hover:text-teal-800 font-bold bg-teal-50 px-3 py-1 rounded-lg">
-                        Desar Assignatura 💾
-                    </button>
-                </div>
-                <div id="files-container" class="space-y-3"></div>
-                <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                    <button onclick="calculatorManager.afegirFila()" class="flex-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium py-3 rounded-2xl text-xs transition flex items-center justify-center space-x-2">
-                        <span class="text-teal-600 font-bold text-lg leading-none">+</span>
-                        <span id="text-afegir">Afegir pràctica o treball</span>
-                    </button>
-                    <button onclick="calculatorManager.calcularMitjana()" id="text-calcular" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-medium py-3 rounded-2xl text-xs transition shadow-md">
-                        Calcular Mitjana
-                    </button>
-                </div>
+        <!-- HERO + CALCULADORA -->
+        <section class="max-w-3xl mx-auto space-y-8">
+            <div class="text-center space-y-3">
+                <span id="text-tag" class="inline-block text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 px-3.5 py-1 rounded-full border border-teal-100">
+                    Calculadora d'Excel·lència Acadèmica
+                </span>
+                <h1 id="text-title" class="text-3xl md:text-4xl font-light text-slate-900 tracking-tight">
+                    Domina les teues notes amb <span class="font-semibold text-teal-700">precisió absoluta</span>
+                </h1>
+                <p id="text-subtitle" class="text-slate-500 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
+                    Calcula mitjanes ponderades, exàmens finals i sub-percentatges complexos de manera ràpida i neta.
+                </p>
             </div>
 
-            <div id="modul-test" class="space-y-5 hidden">
-                <div class="space-y-4">
-                    <h3 id="text-test-titol" class="text-xs font-bold text-slate-500 uppercase tracking-wider pb-2 border-b border-slate-100">
-                        Càlcul d'Examen Tipus Test
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                        <div class="space-y-1">
-                            <label id="lbl-test-total" class="block text-xs font-medium text-slate-600">Total preguntes</label>
-                            <input type="number" id="test-total" value="40" min="1" class="w-full bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-teal-500 font-mono">
-                        </div>
-                        <div class="space-y-1">
-                            <label id="lbl-test-maxima" class="block text-xs font-medium text-slate-600">Puntuació màxima</label>
-                            <input type="number" id="test-maxima" value="10" step="0.1" class="w-full bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-teal-500 font-mono">
-                        </div>
-                        <div class="space-y-1">
-                            <label id="lbl-test-penalitzacio" class="block text-xs font-medium text-slate-600">Penalització</label>
-                            <select id="test-penalitzacio" class="w-full bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-teal-500">
-                                <option id="opt-pen-0" value="0">No resta res</option>
-                                <option id="opt-pen-1" value="0.25" selected>Resta 1/4 (0.25)</option>
-                                <option id="opt-pen-2" value="0.3333">Resta 1/3 (0.33)</option>
-                                <option id="opt-pen-3" value="0.5">Resta 1/2 (0.5)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-4 pt-2">
-                        <div class="space-y-1">
-                            <label id="lbl-test-encerts" class="block text-xs font-medium text-green-600">Encertades</label>
-                            <input type="number" id="test-encerts" value="0" min="0" class="w-full bg-green-50 border border-green-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-green-500 font-mono text-center">
-                        </div>
-                        <div class="space-y-1">
-                            <label id="lbl-test-errors" class="block text-xs font-medium text-red-600">Fallades</label>
-                            <input type="number" id="test-errors" value="0" min="0" class="w-full bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-red-500 font-mono text-center">
-                        </div>
-                        <div class="space-y-1">
-                            <label id="lbl-test-blancs" class="block text-xs font-medium text-slate-400">En blanc</label>
-                            <input type="number" id="test-blancs" value="0" min="0" class="w-full bg-slate-100 border border-slate-200 rounded-xl p-3 text-sm text-slate-500 focus:outline-none focus:border-slate-400 font-mono text-center">
-                        </div>
-                    </div>
-                    <button onclick="calculatorManager.calcularTest()" id="btn-calcular-test" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-3.5 rounded-2xl text-xs transition shadow-md">
-                        Calcular Nota del Test
-                    </button>
-                </div>
-            </div>
-
-            <!-- RESULTAT -->
-            <div id="resultat-box" class="hidden flex flex-col items-center mt-6">
-                <div id="zona-captura" class="bg-white border-2 border-teal-100 rounded-2xl p-6 text-center shadow-sm w-full max-w-sm">
-                    <div class="text-[10px] text-slate-400 font-bold tracking-widest mb-3">FINALMARK.APP</div>
-                    <span id="text-resultat-titol" class="text-xs text-teal-700 uppercase tracking-wider font-bold">Nota Resultant</span>
-                    <h3 id="resultat-text" class="text-5xl font-bold text-teal-900 tracking-tight my-2">-</h3>
-                    <p id="resultat-subtext" class="text-sm text-slate-600 mt-3 leading-relaxed font-medium"></p>
-                </div>
-                
-                <button id="btn-compartir" onclick="calculatorManager.compartirNotaWhatsApp()" class="mt-5 w-full max-w-sm bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                    <span id="text-btn-compartir">Compartir Resultat</span>
+            <!-- Selector de Pestanyes -->
+            <div class="flex bg-slate-200/70 p-1 rounded-2xl max-w-xs mx-auto border border-slate-200">
+                <button onclick="appManager.canviarPestanya('mitjana')" id="btn-pestanya-mitjana" class="flex-1 py-2 rounded-xl text-xs font-medium transition bg-white text-slate-800 shadow-xs">
+                    Mitjana Ponderada
+                </button>
+                <button onclick="appManager.canviarPestanya('examen')" id="btn-pestanya-examen" class="flex-1 py-2 rounded-xl text-xs font-medium transition text-slate-500 hover:text-slate-800">
+                    Examen Final
                 </button>
             </div>
-        </div>
-       
-        <section class="bg-white border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-6 text-slate-600 text-sm leading-relaxed">
-            <div class="space-y-2">
-                <h2 id="seo-h1" class="text-lg font-bold text-slate-800">Com calcular la nota mitjana ponderada a la universitat?</h2>
-                <p id="seo-p1">A la majoria de graus universitaris, la qualificació final d'una assignatura no és una mitjana aritmètica simple, sinó una <strong>mitjana ponderada</strong> on cada bloc d'avaluació (exàmens parcials, seminaris, pràctiques de laboratori o treballs) té un pes percentual diferent sobre el 100% de la nota.</p>
-                <p id="seo-p2">Per calcular-la manualment, cal multiplicar cada nota obtinguda pel seu percentatge dividit entre 100 i sumar tots els resultats. Amb <strong>FinalMark</strong> pots introduir tantes proves com necessitis i obtenir la nota exacta a l'instant, o fins i tot calcular la teva nota proporcional si encara no tens avaluat el 100% de l'assignatura.</p>
-            </div>
 
-            <div class="space-y-2 pt-4 border-t border-slate-100">
-                <h2 id="seo-h2" class="text-lg font-bold text-slate-800">Fórmula per calcular exàmens tipus test amb penalització</h2>
-                <p id="seo-p3">Els exàmens tipus test a la universitat i a les oposicions solen aplicar coeficients reductors per evitar que les respostes a l'atzar sumin punts. Les penalitzacions més habituals són restar <strong>1/4 (0,25)</strong> en preguntes de quatre opcions o <strong>1/3 (0,33)</strong> en preguntes de tres opcions.</p>
-                <p id="seo-p4">La nostra calculadora determina automàticament el valor real de cada pregunta encertada segons la puntuació màxima de l'examen i hi resta la part proporcional exacta per cada error comès, deixant les preguntes en blanc sense penalització.</p>
-            </div>
+            <!-- TARGETA DE LA CALCULADORA -->
+            <div class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-xl shadow-slate-100 space-y-6">
+                
+                <!-- MÒDUL 1 -->
+                <div id="modul-mitjana" class="space-y-5">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                        <h2 id="text-desglossament" class="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            Estructura d'Avaluació
+                        </h2>
+                        <button onclick="storageManager.guardarEstatActual()" id="text-desar" class="text-xs text-teal-600 hover:text-teal-700 font-medium">
+                            Desar estat 💾
+                        </button>
+                    </div>
 
-            <div class="space-y-3 pt-4 border-t border-slate-100">
-                <h2 id="seo-h3" class="text-lg font-bold text-slate-800">Preguntes Freqüents (FAQ)</h2>
-                <div>
-                    <h3 id="faq-q1" class="font-bold text-slate-700">Les meves notes queden guardades si tanco el navegador?</h3>
-                    <p id="faq-a1">Sí. Si fas servir el botó de desar assignatura, les dades s'emmagatzemen de manera privada al teu propi dispositiu mitjançant tecnologia LocalStorage, sense enviar cap informació acadèmica a servidors externs.</p>
+                    <div id="files-container" class="space-y-3"></div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="calculatorManager.afegirFila()" id="text-afegir" class="flex-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 font-medium py-3 rounded-2xl text-xs transition flex items-center justify-center space-x-2">
+                            <span class="text-teal-600 font-bold text-base">+</span>
+                            <span>Afegir prova, treball o sub-percentatge</span>
+                        </button>
+                        <button onclick="calculatorManager.calcularMitjana()" id="text-calcular" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-medium py-3 rounded-2xl text-xs transition shadow-md shadow-teal-700/10">
+                            Calcular Mitjana Final
+                        </button>
+                    </div>
                 </div>
-                <div>
-                    <h3 id="faq-q2" class="font-bold text-slate-700">Puc calcular notes sobre 10, sobre 20 o sobre 100?</h3>
-                    <p id="faq-a2">Totalment. Tant a la pestanya de mitjana ponderada com a l'apartat de puntuació màxima del test pots adaptar l'escala al sistema d'avaluació de la teva facultat.</p>
+
+                <!-- MÒDUL 2 -->
+                <div id="modul-examen" class="space-y-5 hidden">
+                    <div class="space-y-4">
+                        <h2 id="text-obj-examen" class="text-xs font-bold text-slate-400 uppercase tracking-wider pb-2 border-b border-slate-100">
+                            Càlcul de Nota per a l'Examen Final
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="space-y-1">
+                                <label id="text-lbl-acumulada" class="block text-xs font-medium text-slate-500">Nota actual acumulada</label>
+                                <input type="number" id="inv-acumulada" step="0.01" placeholder="Ex: 6.5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500 font-mono">
+                            </div>
+                            <div class="space-y-1">
+                                <label id="text-lbl-pes" class="block text-xs font-medium text-slate-500">Pes de l'examen final (%)</label>
+                                <input type="number" id="inv-pes" step="0.01" placeholder="Ex: 40" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500 font-mono">
+                            </div>
+                            <div class="space-y-1">
+                                <label id="text-lbl-objectiu" class="block text-xs font-medium text-slate-500">Nota objectiu desitjada</label>
+                                <input type="number" id="inv-objectiu" step="0.01" value="5.00" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500 font-mono">
+                            </div>
+                        </div>
+                        <button onclick="calculatorManager.calcularNotaInversa()" id="text-calc-requerida" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-3.5 rounded-2xl text-xs transition shadow-md">
+                            Calcular Nota Requerida
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CAIXA DE RESULTAT -->
+                <div id="resultat-box" class="bg-teal-50/60 border border-teal-100 rounded-2xl p-6 text-center space-y-2 hidden">
+                    <span id="resultat-titol" class="text-xs text-teal-800 uppercase tracking-wider font-semibold">Resultat</span>
+                    <h3 id="resultat-text" class="text-3xl md:text-4xl font-light text-teal-900">-</h3>
+                    <p id="resultat-subtext" class="text-xs text-teal-700/80 pt-1 leading-relaxed max-w-md mx-auto"></p>
                 </div>
             </div>
         </section>
-        
+
+        <!-- SECCIÓ EDITORIAL DE VALOR: COM FUNCIONA I EXEMPLES PRÀCTICS -->
+        <section class="bg-white border border-slate-200/80 rounded-3xl p-6 md:p-10 shadow-2xs space-y-8">
+            <div class="space-y-2 border-b border-slate-100 pb-5">
+                <span data-i18n="edBadge" class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Metodologia i Fórmules</span>
+                <h2 data-i18n="edTitle" class="text-2xl font-semibold text-slate-900">Com calcular correctament la teva nota mitjana acadèmica</h2>
+                <p data-i18n="edIntro" class="text-sm text-slate-600 leading-relaxed">
+                    A l'educació secundària, batxillerat i universitat, cada prova d'avaluació té un pes específic dins la qualificació global. Entendre com s'apliquen les ponderacions evita sorpreses al final del trimestre o quadrimestre.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+                <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-5 space-y-2.5">
+                    <h3 data-i18n="edCard1Title" class="font-semibold text-slate-800 text-base">1. Què és una mitjana ponderada?</h3>
+                    <p data-i18n="edCard1Text">
+                        A diferència d'una mitjana aritmètica simple (on totes les notes valen el mateix), la mitjana ponderada multiplica cada qualificació pel seu percentatge de valor. Per exemple, un examen final del 60% té tres vegades més impacte que un treball pràctic del 20%.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-5 space-y-2.5">
+                    <h3 data-i18n="edCard2Title" class="font-semibold text-slate-800 text-base">2. Com calcular sub-percentatges niats</h3>
+                    <p data-i18n="edCard2Text">
+                        Sovint un bloc d'avaluació contínua val un 40% de l'assignatura, però es divideix en un 60% de contingut i un 40% d'actitud. Per obtenir el pes real sobre el total, multiplica ambdós percentatges: 0,40 &times; 0,60 = 24% per al contingut i 0,40 &times; 0,40 = 16% per a l'actitud.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-5 space-y-2.5">
+                    <h3 data-i18n="edCard3Title" class="font-semibold text-slate-800 text-base">3. Càlcul de la nota necessària al final</h3>
+                    <p data-i18n="edCard3Text">
+                        La pestanya "Examen Final" aplica l'equació inversa per aïllar la nota mínima que necessites treure a l'última prova. Si portes un 6,5 acumulats en el 60% del curs i l'examen final val un 40%, només necessites un 2,75 per arribar al 5,00 d'aprovat.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-5 space-y-2.5">
+                    <h3 data-i18n="edCard4Title" class="font-semibold text-slate-800 text-base">4. Notes mínimes de tall per bloc</h3>
+                    <p data-i18n="edCard4Text">
+                        Recorda revisar sempre el pla docent de la teva assignatura: moltes facultats exigeixen treure almenys un 4,0 o un 5,0 a l'examen final perquè faci mitjana amb la resta de pràctiques i seminaris entregats durant el curs.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TARGETES D'ACCÉS A LES GUIES D'ESTUDI -->
+        <section class="space-y-5">
+            <div class="flex justify-between items-end">
+                <div>
+                    <span data-i18n="guidesBadge" class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Recursos Acadèmics</span>
+                    <h2 data-i18n="guidesHeading" class="text-2xl font-semibold text-slate-900">Guies d'estudi i planificació</h2>
+                </div>
+                <a href="guies.html" data-i18n="guidesViewAll" class="text-xs font-semibold text-teal-700 hover:underline">Veure totes les guies →</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <a href="guies.html#selectivitat" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs hover:border-teal-300 transition space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-medium bg-teal-50 text-teal-700 px-2.5 py-0.5 rounded-full">Accés Universitari</span>
+                        <h3 data-i18n="g1CardTitle" class="font-semibold text-slate-800 text-sm">Com es calcula la nota d'accés (PAU / Selectivitat) sobre 14</h3>
+                        <p data-i18n="g1CardDesc" class="text-xs text-slate-500 leading-relaxed">Aprèn com es combinen la nota de Batxillerat, la fase general i les ponderacions de 0,1 i 0,2.</p>
+                    </div>
+                    <span data-i18n="readMore" class="text-xs font-semibold text-teal-700 pt-2 inline-block">Llegir guia →</span>
+                </a>
+
+                <a href="guies.html#tecniques" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs hover:border-teal-300 transition space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-medium bg-teal-50 text-teal-700 px-2.5 py-0.5 rounded-full">Productivitat</span>
+                        <h3 data-i18n="g2CardTitle" class="font-semibold text-slate-800 text-sm">Active Recall i Pomodoro: prepara exàmens finals sense estrès</h3>
+                        <p data-i18n="g2CardDesc" class="text-xs text-slate-500 leading-relaxed">Tècniques avalades per la ciència cognitiva per memoritzar temaris densos en menys temps.</p>
+                    </div>
+                    <span data-i18n="readMore" class="text-xs font-semibold text-teal-700 pt-2 inline-block">Llegir guia →</span>
+                </a>
+
+                <a href="guies.html#ects" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs hover:border-teal-300 transition space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-medium bg-teal-50 text-teal-700 px-2.5 py-0.5 rounded-full">Universitat</span>
+                        <h3 data-i18n="g3CardTitle" class="font-semibold text-slate-800 text-sm">Com funcionen els crèdits ECTS i la mitjana de l'expedient</h3>
+                        <p data-i18n="g3CardDesc" class="text-xs text-slate-500 leading-relaxed">Descobreix per què una assignatura de 9 crèdits pesa més al teu expedient que una optativa de 3.</p>
+                    </div>
+                    <span data-i18n="readMore" class="text-xs font-semibold text-teal-700 pt-2 inline-block">Llegir guia →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- PREGUNTES FREQÜENTS (FAQ) -->
+        <section class="bg-white border border-slate-200/80 rounded-3xl p-6 md:p-10 shadow-2xs space-y-6">
+            <div class="space-y-1">
+                <span data-i18n="faqBadge" class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Resolució de dubtes</span>
+                <h2 data-i18n="faqTitle" class="text-2xl font-semibold text-slate-900">Preguntes Freqüents</h2>
+            </div>
+
+            <div class="divide-y divide-slate-100 text-sm">
+                <details class="py-3.5 group" open>
+                    <summary data-i18n="faq1Q" class="font-semibold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+                        <span>Què passa si els percentatges que introdueixo no sumen el 100%?</span>
+                        <span class="text-teal-600 font-bold">+</span>
+                    </summary>
+                    <p data-i18n="faq1A" class="text-slate-600 text-xs leading-relaxed mt-2.5">
+                        FinalMark normalitza automàticament el càlcul proporcionalment als pesos introduïts. Això és especialment útil a meitat de curs quan encara no has fet l'examen final i vols saber quina mitjana portes fins al moment sobre el 40% o 60% avaluat.
+                    </p>
+                </details>
+
+                <details class="py-3.5 group">
+                    <summary data-i18n="faq2Q" class="font-semibold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+                        <span>Puc afegir tantes proves i exàmens com vulgui?</span>
+                        <span class="text-teal-600 font-bold">+</span>
+                    </summary>
+                    <p data-i18n="faq2A" class="text-slate-600 text-xs leading-relaxed mt-2.5">
+                        Sí. Pots clicar el botó d'afegir element tantes vegades com necessitis per desglossar parcials, seminaris, pràctiques de laboratori, exposicions orals o participació a classe.
+                    </p>
+                </details>
+
+                <details class="py-3.5 group">
+                    <summary data-i18n="faq3Q" class="font-semibold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+                        <span>On es guarden les meves notes quan clico "Desar estat"?</span>
+                        <span class="text-teal-600 font-bold">+</span>
+                    </summary>
+                    <p data-i18n="faq3A" class="text-slate-600 text-xs leading-relaxed mt-2.5">
+                        Totes les dades s'emmagatzemen localment al teu propi dispositiu mitjançant el LocalStorage del navegador. Cap servidor extern llegeix ni recopila les teves qualificacions acadèmiques.
+                    </p>
+                </details>
+
+                <details class="py-3.5 group">
+                    <summary data-i18n="faq4Q" class="font-semibold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+                        <span>És gratuït utilitzar FinalMark?</span>
+                        <span class="text-teal-600 font-bold">+</span>
+                    </summary>
+                    <p data-i18n="faq4A" class="text-slate-600 text-xs leading-relaxed mt-2.5">
+                        Sí, FinalMark és una eina 100% gratuïta i accessible sense registre obligatori per a qualsevol estudiant.
+                    </p>
+                </details>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-6 mt-10 text-center text-xs text-slate-500 space-y-2 w-full">
-        <p id="text-footer" class="font-medium">&copy; FinalMark 2026 - Desenvolupat per a estudiants</p>
-        <div>
-            <a href="privadesa.html" id="text-privadesa" class="hover:text-teal-700 font-bold transition text-slate-600">Política de Privadesa</a>
+    <!-- PEU DE PÀGINA -->
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-400 space-y-3">
+        <p id="text-footer">&copy;FinalMark 2026</p>
+        <div class="flex flex-wrap justify-center gap-4 px-4">
+            <a href="guies.html" data-i18n="navGuies" class="hover:text-teal-700 underline transition">Guies d'Estudi</a>
+            <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700 underline transition">Sobre nosaltres</a>
+            <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700 underline transition">Contacte</a>
+            <a href="privadesa.html" id="text-privadesa" class="hover:text-teal-700 underline transition">Política de Privadesa</a>
+            <a href="termes.html" data-i18n="navTermes" class="hover:text-teal-700 underline transition">Termes i Condicions</a>
         </div>
     </footer>
 
-    <div id="auth-modal" class="fixed inset-0 bg-slate-900/30 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <!-- MODAL -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/20 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl space-y-5 relative">
             <div class="flex justify-between items-center">
-                <h3 id="text-modal-title" class="text-lg font-bold text-slate-800">Guarda les teves assignatures</h3>
-                <button onclick="authManager.tancarModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+                <h3 id="text-modal-title" class="text-lg font-bold text-slate-800">El teu compte FinalMark</h3>
+                <button onclick="authManager.tancarModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
             </div>
-            <p id="text-modal-desc" class="text-sm text-slate-500 leading-relaxed">Vincula el teu correu per no perdre les dades.</p>
+            <p id="text-modal-desc" class="text-xs text-slate-500 leading-relaxed">Introdueix el teu correu per mantenir sincronitzades les teves dades acadèmiques amb total seguretat.</p>
             <div class="space-y-4">
-                <input type="email" id="auth-email-input" placeholder="estudiant@uab.cat" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:border-teal-500">
-                <button onclick="authManager.guardarUsuari()" id="text-btn-sync" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
-                    Sincronitzar
+                <div>
+                    <label id="text-lbl-email" class="block text-xs font-medium text-slate-600 mb-1">Correu electrònic</label>
+                    <input type="email" id="auth-email-input" placeholder="estudiant@uni.edu" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                </div>
+                <button onclick="authManager.guardarUsuari()" id="text-btn-sync" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-medium py-3 rounded-xl text-xs transition shadow-sm">
+                    Sincronitzar dades
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- CÀRREGA DE MÒDULS JS -->
     <script src="translations.js"></script>
     <script src="language.js"></script>
     <script src="theme.js"></script>
