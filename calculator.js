@@ -120,9 +120,27 @@ class CalculatorManager {
         }
     }
 
+    actualitzarEnBlanc() {
+        const total = parseInt(document.getElementById('test-total')?.value, 10);
+        const encerts = parseInt(document.getElementById('test-correct')?.value, 10) || 0;
+        const errors = parseInt(document.getElementById('test-wrong')?.value, 10) || 0;
+        const blankInput = document.getElementById('test-blank');
+
+        if (!blankInput) return;
+
+        if (isNaN(total) || total < 0) {
+            blankInput.value = "";
+            return;
+        }
+
+        const enBlanc = total - encerts - errors;
+        blankInput.value = enBlanc >= 0 ? enBlanc : 0;
+    }
+
     calcularTest() {
         const total = parseFloat(document.getElementById('test-total').value);
-        const encerts = parseFloat(document.getElementById('test-correct').value);
+        const maxNota = parseFloat(document.getElementById('test-max').value) || 10;
+        const encerts = parseFloat(document.getElementById('test-correct').value) || 0;
         const errors = parseFloat(document.getElementById('test-wrong').value) || 0;
         const penalitzacio = parseFloat(document.getElementById('test-penalty').value) || 0;
 
@@ -136,7 +154,7 @@ class CalculatorManager {
 
         const t = (clau) => (typeof languageManager !== 'undefined') ? languageManager.t(clau) : clau;
 
-        if (isNaN(total) || total <= 0 || isNaN(encerts) || encerts < 0 || errors < 0 || (encerts + errors) > total) {
+        if (isNaN(total) || total <= 0 || maxNota <= 0 || encerts < 0 || errors < 0 || (encerts + errors) > total) {
             titol.innerText = "Avís";
             text.innerText = "Error";
             sub.innerText = t('testInvalid');
@@ -144,13 +162,14 @@ class CalculatorManager {
         }
 
         const enBlanc = total - encerts - errors;
-        const encertsNets = encerts - (errors * penalitzacio);
-        const notaReal = (encertsNets / total) * 10;
-        const notaMostrar = Math.max(0, notaReal);
+        const valorPregunta = maxNota / total;
+        const restaPerError = valorPregunta * penalitzacio;
+        const notaBruta = (encerts * valorPregunta) - (errors * restaPerError);
+        const notaFinal = Math.max(0, notaBruta);
 
         titol.innerText = t('testResultTitle');
-        text.innerText = notaMostrar.toFixed(2) + " / 10";
-        sub.innerText = `${t('testNetLabel')}: ${encertsNets.toFixed(2)} / ${total} | ${t('testBlankLabel')}: ${enBlanc}`;
+        text.innerText = `${notaFinal.toFixed(2)} / ${maxNota}`;
+        sub.innerText = `${t('testEachValue')}: ${valorPregunta.toFixed(3)} pts | ${t('testPenaltyEach')}: -${restaPerError.toFixed(3)} pts | ${t('testBlankLabel')}: ${enBlanc}`;
     }
 }
 
