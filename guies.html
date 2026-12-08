@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guies pràctiques per a estudiants: càlcul de la nota de Selectivitat (PAU), tècniques d'estudi Active Recall i Pomodoro, i funcionament dels crèdits ECTS.">
+    <title>Guies d'Estudi i Planificació Acadèmica | FinalMark</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8fafc] text-slate-700 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="w-full bg-white border-b border-slate-200/80 py-3.5 shadow-2xs sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logo.png" alt="FinalMark Logo" class="h-8 md:h-9 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-medium text-slate-600">
+                <a href="index.html" data-i18n="navCalc" class="hover:text-teal-700 transition">Calculadora</a>
+                <a href="guies.html" data-i18n="navGuies" class="text-teal-700 font-semibold">Guies d'Estudi</a>
+                <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700 transition">Sobre nosaltres</a>
+                <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700 transition">Contacte</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <select id="language-selector" onchange="languageManager.canviarIdioma(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-600 focus:outline-none focus:border-teal-500 cursor-pointer">
+                    <option value="ca">Català</option>
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="eu">Euskara</option>
+                </select>
+                <a href="index.html" id="text-tornar" class="text-xs text-teal-700 hover:underline font-medium">← Tornar a la calculadora</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-12 flex-grow w-full space-y-12">
+        <div class="text-center space-y-3 border-b border-slate-200 pb-8">
+            <span data-i18n="guidesBadge" class="inline-block text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 px-3.5 py-1 rounded-full border border-teal-100">
+                Recursos Acadèmics
+            </span>
+            <h1 data-i18n="guidesHeading" class="text-3xl md:text-4xl font-light text-slate-900">Guies d'estudi i planificació</h1>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">Articles detallats sobre avaluació universitària, accés a graus i mètodes d'estudi provats científicament.</p>
+        </div>
+
+        <!-- ARTICLE 1: SELECTIVITAT / PAU -->
+        <article id="selectivitat" class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-2xs space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Guia 01 &bull; Accés Universitari</span>
+                <h2 class="text-xl md:text-2xl font-semibold text-slate-900">Com es calcula la nota d'accés a la universitat (PAU / Selectivitat) sobre 14</h2>
+            </div>
+            <p>
+                El sistema d'accés universitari es divideix en dues grans parts: la <strong>nota d'accés</strong> (que té un màxim de 10 punts i validesa indefinida) i la <strong>nota d'admissió</strong> (que pot arribar fins als 14 punts gràcies a la fase específica).
+            </p>
+            <h3 class="font-semibold text-slate-800 text-base pt-2">1. La Fase General (fins a 10 punts)</h3>
+            <p>
+                Es calcula ponderant un <strong>60% de la nota mitjana de Batxillerat</strong> i un <strong>40% de la qualificació de la fase obligatòria</strong> de les PAU (Llengua Catalana, Llengua Castellana, Llengua Estrangera, Història/Filosofia i la matèria troncal de modalitat). Per poder fer mitjana, cal treure almenys un 4,0 a la fase general i obtenir una nota d'accés igual o superior a 5,0.
+            </p>
+            <h3 class="font-semibold text-slate-800 text-base pt-2">2. La Fase Específica i les ponderacions (fins a 4 punts extra)</h3>
+            <p>
+                Pots examinar-te de fins a tres assignatures de modalitat addicionals (tot i que només compten les dues millors notes iguals o superiors a 5,0). Cada universitat publica una taula de ponderacions on cada matèria multiplica per <strong>0,1</strong> o per <strong>0,2</strong> segons la relació amb el grau triat. Si treus un 9,0 en una matèria que pondera 0,2, sumaràs 1,8 punts directes a la teva nota d'admissió.
+            </p>
+        </article>
+
+        <!-- ARTICLE 2: TÈCNIQUES D'ESTUDI -->
+        <article id="tecniques" class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-2xs space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Guia 02 &bull; Productivitat</span>
+                <h2 class="text-xl md:text-2xl font-semibold text-slate-900">Active Recall i Tècnica Pomodoro: prepara exàmens finals sense estrès</h2>
+            </div>
+            <p>
+                Rellegir els apunts o subratllar amb colors fluixets genera una falsa sensació de familiaritat, però és un dels mètodes menys eficients per consolidar coneixements a llarg termini. La psicologia cognitiva demostra que l'aprenentatge real es produeix quan obliguem el cervell a recuperar informació activament.
+            </p>
+            <h3 class="font-semibold text-slate-800 text-base pt-2">Què és l'Active Recall (Evocació Activa)?</h3>
+            <p>
+                Consisteix a tancar el temari després de llegir un apartat i intentar explicar-lo amb les teves pròpies paraules, fer esquemes en blanc o respondre preguntes d'exàmens d'anys anteriors. Com més esforç mental requereix recordar un concepte, més es reforcen les connexions neuronals.
+            </p>
+            <h3 class="font-semibold text-slate-800 text-base pt-2">Blocs de concentració Pomodoro adaptats</h3>
+            <p>
+                Per a assignatures denses d'universitat, combinar blocs de <strong>50 minuts d'estudi profund</strong> sense mòbil amb <strong>10 minuts de descans real</strong> permet mantenir un rendiment alt durant 4 o 5 cicles diaris sense esgotar la capacitat d'atenció.
+            </p>
+        </article>
+
+        <!-- ARTICLE 3: CRÈDITS ECTS -->
+        <article id="ects" class="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-2xs space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Guia 03 &bull; Universitat</span>
+                <h2 class="text-xl md:text-2xl font-semibold text-slate-900">Com funcionen els crèdits ECTS i la mitjana ponderada de l'expedient</h2>
+            </div>
+            <p>
+                A l'Espai Europeu d'Educació Superior, un grau universitari consta habitualment de <strong>240 crèdits ECTS</strong> repartits en quatre cursos de 60 crèdits cadascun. Cada crèdit equival a unes 25 hores de dedicació total de l'estudiant (incloent-hi classes magistrals, seminaris, laboratori i estudi autònom).
+            </p>
+            <h3 class="font-semibold text-slate-800 text-base pt-2">Per què la mitjana de l'expedient és ponderada?</h3>
+            <p>
+                La mitjana del teu expedient acadèmic no suma simplement les notes de totes les assignatures i les divideix pel nombre de matèries. Cada assignatura es multiplica pel seu nombre de crèdits ECTS. Així, un 8,5 en una assignatura troncal de 9 crèdits aporta 76,5 punts ponderats, mentre que un 8,5 en una optativa de 3 crèdits n'aporta 25,5. Pots fer servir la calculadora principal de <strong>FinalMark</strong> posant els crèdits a la columna de pes per obtenir la mitjana exacta del teu expedient.
+            </p>
+        </article>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-400 space-y-3">
+        <p id="text-footer">&copy;FinalMark 2026</p>
+        <div class="flex flex-wrap justify-center gap-4 px-4">
+            <a href="guies.html" data-i18n="navGuies" class="hover:text-teal-700 underline transition">Guies d'Estudi</a>
+            <a href="sobre-nosaltres.html" data-i18n="navSobre" class="hover:text-teal-700 underline transition">Sobre nosaltres</a>
+            <a href="contacte.html" data-i18n="navContacte" class="hover:text-teal-700 underline transition">Contacte</a>
+            <a href="privadesa.html" id="text-privadesa" class="hover:text-teal-700 underline transition">Política de Privadesa</a>
+            <a href="termes.html" data-i18n="navTermes" class="hover:text-teal-700 underline transition">Termes i Condicions</a>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof languageManager !== 'undefined') languageManager.inicialitzar();
+        });
+    </script>
+</body>
+</html>
