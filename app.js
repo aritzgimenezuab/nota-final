@@ -1,37 +1,41 @@
-const appManager = {
-    canviarPestanya: function(pestanya) {
-        document.getElementById('modul-mitjana').classList.add('hidden');
-        document.getElementById('modul-test').classList.add('hidden');
-        document.getElementById('resultat-box').classList.add('hidden');
+class AppManager {
+    canviarPestanya(modul) {
+        const tabs = ['mitjana', 'examen', 'test'];
+        const resultatBox = document.getElementById('resultat-box');
+        if (resultatBox) resultatBox.classList.add('hidden');
 
-        const btnMitjana = document.getElementById('btn-pestanya-mitjana');
-        const btnTest = document.getElementById('btn-pestanya-test');
+        tabs.forEach(t => {
+            const btn = document.getElementById(`btn-pestanya-${t}`);
+            const panel = document.getElementById(`modul-${t}`);
+            if (!btn || !panel) return;
 
-        if(btnMitjana) {
-            btnMitjana.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
-            btnMitjana.classList.add('text-slate-500', 'hover:text-slate-800');
-        }
-        if(btnTest) {
-            btnTest.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
-            btnTest.classList.add('text-slate-500', 'hover:text-slate-800');
-        }
-
-        if (pestanya === 'mitjana') {
-            document.getElementById('modul-mitjana').classList.remove('hidden');
-            if(btnMitjana) {
-                btnMitjana.classList.remove('text-slate-500', 'hover:text-slate-800');
-                btnMitjana.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+            if (t === modul) {
+                btn.className = "flex-1 py-2 px-2 rounded-xl text-xs font-medium transition bg-white text-slate-800 shadow-xs";
+                panel.classList.remove('hidden');
+            } else {
+                btn.className = "flex-1 py-2 px-2 rounded-xl text-xs font-medium transition text-slate-500 hover:text-slate-800";
+                panel.classList.add('hidden');
             }
-        } else if (pestanya === 'test') {
-            document.getElementById('modul-test').classList.remove('hidden');
-            if(btnTest) {
-                btnTest.classList.remove('text-slate-500', 'hover:text-slate-800');
-                btnTest.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
-            }
-        }
+        });
     }
-};
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-    appManager.canviarPestanya('mitjana');
-});
+window.appManager = new AppManager();
+
+function iniciarFinalMark() {
+    if (typeof languageManager !== 'undefined') languageManager.inicialitzar();
+    if (typeof themeManager !== 'undefined') themeManager.aplicarEsteticaSerena();
+    if (typeof storageManager !== 'undefined') {
+        storageManager.carregarEstatInicial();
+    } else if (typeof calculatorManager !== 'undefined') {
+        calculatorManager.afegirFila("Examen Parcial", 7.5, 40);
+        calculatorManager.afegirFila("Treball en grup", 9.0, 60);
+    }
+    if (typeof authManager !== 'undefined') authManager.verificarEstat();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarFinalMark);
+} else {
+    iniciarFinalMark();
+}
